@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Rulebook</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .guideline-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .guideline-list li {
+            padding: 12px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .guideline-list li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: 700;
+        }
+
+        .position-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .position-table th,
+        .position-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .position-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .position-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .highlight-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .highlight-box p {
+            color: #856404;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .btn-add-setup {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .btn-add-setup:hover {
+            background: #5568d3;
+        }
+
+        .setups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .setup-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .setup-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .setup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .setup-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .setup-rating {
+            background: #ffc107;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .setup-rating.A {
+            background: #28a745;
+        }
+
+        .setup-rating.B {
+            background: #17a2b8;
+        }
+
+        .setup-rating.C {
+            background: #ffc107;
+        }
+
+        .setup-info {
+            font-size: 14px;
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .setup-info strong {
+            color: #333;
+        }
+
+        .setup-chart {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            cursor: pointer;
+        }
+
+        .setup-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .chart-upload {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chart-upload:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .chart-preview {
+            margin-top: 15px;
+        }
+
+        .chart-preview img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .quote-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-style: italic;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="playbook.html">Playbook</a>
+        <a href="rulebook.html">Rulebook</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="calendar.html">Calendar</a>
+        
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📚 Trading Rulebook</h1>
+            <p class="page-subtitle">Document your best setups and build a repeatable trading system</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">1</span>
+                Reverse Engineer the Best Charts
+            </h2>
+            <ul class="guideline-list">
+                <li>Document stocks making the biggest moves</li>
+                <li>Log the setup</li>
+                <li>Daily and Intraday chart</li>
+                <li>Catalyst</li>
+                <li>Entry and Exit</li>
+                <li>Risk</li>
+                <li>How you felt</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">2</span>
+                Rate the Setup
+            </h2>
+            <ul class="guideline-list">
+                <li>Judge the setup, not just the outcome</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">3</span>
+                Build the Trading Playbook
+            </h2>
+            <ul class="guideline-list">
+                <li>Categorize the charts into specific plays with entries and exits, and other important nuances</li>
+                <li>Review images daily</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">4</span>
+                Simplify Monthly
+            </h2>
+            <ul class="guideline-list">
+                <li>Tighten your rule book</li>
+                <li>Delete what doesn't pay</li>
+                <li>Make rules into one-liners</li>
+                <li>Update playbook, clear and easy</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <span class="section-number">5</span>
+                Scale Only A+ Setups
+            </h2>
+            <ul class="guideline-list">
+                <li>Size up 10-20%</li>
+                <li>Never add to losers</li>
+                <li>Size up on confirmation when trades are working</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">💰 Ariel's Position Size Guidelines</h2>
+            
+            <div class="highlight-box">
+                <h4>Core Rule: 10% of Account Maximum</h4>
+                <p>If you have a 30k account, you need to only go 0.10 or 10% of your account. There will be times when the stop is tight and you can take a 4K, 5K, or 6K right away.</p>
+                <p><strong>Stop is 2% away from entry</strong></p>
+            </div>
+
+            <table class="position-table">
+                <thead>
+                    <tr>
+                        <th>Position Size</th>
+                        <th>% of Account</th>
+                        <th>2% Stop Loss ($)</th>
+                        <th>Total Account Risk</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>$4,000</td>
+                        <td>13.3%</td>
+                        <td>$80</td>
+                        <td>0.26%</td>
+                    </tr>
+                    <tr>
+                        <td>$5,000</td>
+                        <td>16.6%</td>
+                        <td>$100</td>
+                        <td>0.33%</td>
+                    </tr>
+                    <tr>
+                        <td>$6,000</td>
+                        <td>20.0%</td>
+                        <td>$120</td>
+                        <td>0.40%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="quote-box">
+                "You have buying power, but the market has to invite you in. You can't take more risk unless the market is inviting you in. The market must earn the right for you to get 70k-80k into the market."
+            </div>
+
+            <div class="highlight-box">
+                <h4>Scaling Down When Struggling</h4>
+                <p>When you have multiple stocks in the portfolio and you start going into new positions, and you take a 10% position and get stopped out for 0.02% of your portfolio 3-4 times, you're down 300-400 (0.08% of portfolio):</p>
+                <p>• Either you're not seeing things well</p>
+                <p>• The market is unfriendly</p>
+                <p>• Entry tactics are wrong</p>
+                <p><strong>→ Bring it down to 5% positions, then size down even more if you still don't gain traction</strong></p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Pro vs Rookie Mindset</h4>
+                <p><strong>Everyone makes money in a really good environment.</strong> Rookies lose money in a difficult environment.</p>
+                <p>Rookies give it all back during tough periods. <strong>Pros know how to sidestep</strong>, and it has to do with the traction they are gaining.</p>
+                <p>Stop thinking about how many shares you will own. <strong>Start thinking about how quickly the stock moves.</strong></p>
+                <p>4-5% on the day at $200-$300/share is the same as a $12 stock moving 4-5% a day.</p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Key Rule: Stop Digging vs Keep Digging</h4>
+                <p>Avoid compounding drawdowns. Instead just stop digging when you're not trading well:</p>
+                <p><strong>If you ARE seeing things well → Keep digging and adding exposure</strong></p>
+                <p><strong>If you're NOT seeing things well → Stop digging immediately</strong></p>
+            </div>
+        </div>
+
+        <!-- <div class="section">
+            <h2 class="section-title">🎯 Your Trading Setups</h2>
+            <button class="btn-add-setup" onclick="openSetupModal()">
+                <span style="font-size: 20px;">+</span>
+                Add New Setup
+            </button>
+            <div class="setups-grid" id="setupsGrid"></div>
+        </div> -->
+
+        <div class="section">
+            <h2 class="section-title">✅ Overall Rules</h2>
+            <ul class="guideline-list">
+                <li>Acknowledge what play it is</li>
+                <li>Rate the setup</li>
+                <li>Categorize the chart into a specific play, with entries and exits</li>
+                <li>Stick to the plan</li>
+                <li>Never add to a losing position</li>
+                <li>Always obey your stops</li>
+                <li>Add when you have double the amount of your stop as cushion and then break even</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="modal" id="setupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add New Setup</h3>
+                <button class="close-btn" onclick="closeSetupModal()">&times;</button>
+            </div>
+            
+            <form id="setupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Setup Name *</label>
+                        <input type="text" id="setupName" placeholder="e.g., Gap & Go, Breakout" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Rating *</label>
+                        <select id="setupRating" required>
+                            <option value="">Select...</option>
+                            <option value="A">A+ (Best setups)</option>
+                            <option value="B">B (Good setups)</option>
+                            <option value="C">C (Okay setups)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Stock/Ticker</label>
+                    <input type="text" id="setupTicker" placeholder="e.g., TSLA, AAPL">
+                </div>
+
+                <div class="form-group">
+                    <label>Catalyst</label>
+                    <input type="text" id="setupCatalyst" placeholder="e.g., Earnings beat, FDA approval">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Entry Price</label>
+                        <input type="number" id="setupEntry" step="0.01" placeholder="e.g., 150.25">
+                    </div>
+                    <div class="form-group">
+                        <label>Exit Price</label>
+                        <input type="number" id="setupExit" step="0.01" placeholder="e.g., 152.75">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Risk/Stop Loss</label>
+                    <input type="text" id="setupRisk" placeholder="e.g., 2% stop, $1.50 risk">
+                </div>
+
+                <div class="form-group">
+                    <label>Notes / How You Felt</label>
+                    <textarea id="setupNotes" placeholder="What made this a great setup? Key nuances to remember..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Chart Image</label>
+                    <div class="chart-upload" onclick="document.getElementById('setupChart').click()">
+                        📊 Click to upload chart screenshot
+                    </div>
+                    <input type="file" id="setupChart" accept="image/*" style="display: none;" onchange="previewSetupChart()">
+                    <div class="chart-preview" id="setupChartPreview"></div>
+                </div>
+
+                <button type="submit" class="btn-primary">Save Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="image-modal" id="imageModal" onclick="closeImageModal()">
+        <img id="fullscreenImage" src="">
+    </div>
+
+    <script>
+        let setups = JSON.parse(localStorage.getItem('setups')) || [];
+        let currentSetupId = null;
+        let setupChartFile = null;
+
+        function renderSetups() {
+            const grid = document.getElementById('setupsGrid');
+            grid.innerHTML = '';
+
+            if (setups.length === 0) {
+                grid.innerHTML = '<p style="color: #666; grid-column: 1/-1; text-align: center; padding: 40px;">No setups yet. Click "Add New Setup" to document your first trade setup!</p>';
+                return;
+            }
+
+            setups.forEach(setup => {
+                const card = document.createElement('div');
+                card.className = 'setup-card';
+                card.innerHTML = `
+                    <div class="setup-header">
+                        <div class="setup-name">${setup.name}</div>
+                        <div class="setup-rating ${setup.rating}">${setup.rating}+</div>
+                    </div>
+                    ${setup.chart ? `<img src="${setup.chart}" class="setup-chart" alt="Chart" onclick="openImageModal('${setup.chart}')">` : ''}
+                    ${setup.ticker ? `<div class="setup-info"><strong>Ticker:</strong> ${setup.ticker}</div>` : ''}
+                    ${setup.catalyst ? `<div class="setup-info"><strong>Catalyst:</strong> ${setup.catalyst}</div>` : ''}
+                    ${setup.entry ? `<div class="setup-info"><strong>Entry:</strong> $${parseFloat(setup.entry).toFixed(2)}</div>` : ''}
+                    ${setup.exit ? `<div class="setup-info"><strong>Exit:</strong> $${parseFloat(setup.exit).toFixed(2)}</div>` : ''}
+                    ${setup.risk ? `<div class="setup-info"><strong>Risk:</strong> ${setup.risk}</div>` : ''}
+                    ${setup.notes ? `<div class="setup-info" style="margin-top: 10px; font-style: italic;">"${setup.notes}"</div>` : ''}
+                    <div class="setup-actions">
+                        <button class="btn-small btn-edit" onclick="editSetup('${setup.id}')">Edit</button>
+                        <button class="btn-small btn-delete" onclick="deleteSetup('${setup.id}')">Delete</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openSetupModal() {
+            currentSetupId = null;
+            document.getElementById('modalTitle').textContent = 'Add New Setup';
+            document.getElementById('setupForm').reset();
+            document.getElementById('setupChartPreview').innerHTML = '';
+            setupChartFile = null;
+            document.getElementById('setupModal').classList.add('active');
+        }
+
+        function closeSetupModal() {
+            document.getElementById('setupModal').classList.remove('active');
+        }
+
+        function previewSetupChart() {
+            const file = document.getElementById('setupChart').files[0];
+            const preview = document.getElementById('setupChartPreview');
+            preview.innerHTML = '';
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    setupChartFile = e.target.result;
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        document.getElementById('setupForm').onsubmit = (e) => {
+            e.preventDefault();
+
+            const setup = {
+                id: currentSetupId || Date.now().toString(),
+                name: document.getElementById('setupName').value,
+                rating: document.getElementById('setupRating').value,
+                ticker: document.getElementById('setupTicker').value,
+                catalyst: document.getElementById('setupCatalyst').value,
+                entry: document.getElementById('setupEntry').value,
+                exit: document.getElementById('setupExit').value,
+                risk: document.getElementById('setupRisk').value,
+                notes: document.getElementById('setupNotes').value,
+                chart: setupChartFile || (currentSetupId ? setups.find(s => s.id === currentSetupId)?.chart : null)
+            };
+
+            if (currentSetupId) {
+                const index = setups.findIndex(s => s.id === currentSetupId);
+                setups[index] = setup;
+            } else {
+                setups.push(setup);
+            }
+
+            localStorage.setItem('setups', JSON.stringify(setups));
+            closeSetupModal();
+            renderSetups();
+        };
+
+        function editSetup(id) {
+            currentSetupId = id;
+            const setup = setups.find(s => s.id === id);
+            
+            document.getElementById('modalTitle').textContent = 'Edit Setup';
+            document.getElementById('setupName').value = setup.name || '';
+            document.getElementById('setupRating').value = setup.rating || '';
+            document.getElementById('setupTicker').value = setup.ticker || '';
+            document.getElementById('setupCatalyst').value = setup.catalyst || '';
+            document.getElementById('setupEntry').value = setup.entry || '';
+            document.getElementById('setupExit').value = setup.exit || '';
+            document.getElementById('setupRisk').value = setup.risk || '';
+            document.getElementById('setupNotes').value = setup.notes || '';
+
+            const preview = document.getElementById('setupChartPreview');
+            preview.innerHTML = '';
+            if (setup.chart) {
+                setupChartFile = setup.chart;
+                const img = document.createElement('img');
+                img.src = setup.chart;
+                preview.appendChild(img);
+            }
+
+            document.getElementById('setupModal').classList.add('active');
+        }
+
+        function deleteSetup(id) {
+            if (confirm('Are you sure you want to delete this setup?')) {
+                setups = setups.filter(s => s.id !== id);
+                localStorage.setItem('setups', JSON.stringify(setups));
+                renderSetups();
+            }
+        }
+
+        function openImageModal(src) {
+            document.getElementById('fullscreenImage').src = src;
+            document.getElementById('imageModal').classList.add('active');
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        document.getElementById('setupModal').onclick = (e) => {
+            if (e.target.id === 'setupModal') closeSetupModal();
+        };
+
+        renderSetups();
+    </script>
+</body>
+</html>

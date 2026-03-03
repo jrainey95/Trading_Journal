@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Playbook - Setups</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: #666;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .setup-reference {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .setup-reference h3 {
+            color: #667eea;
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .setup-reference h4 {
+            color: #555;
+            font-size: 16px;
+            margin: 15px 0 10px 0;
+        }
+
+        .setup-reference ul {
+            margin-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .setup-reference p {
+            color: #666;
+            line-height: 1.6;
+            margin: 8px 0;
+        }
+
+        .example-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .example-chart {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .example-chart img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .example-chart img:hover {
+            border-color: #667eea;
+            transform: scale(1.02);
+            transition: all 0.3s;
+        }
+
+        .chart-caption {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .btn-add-setup {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .btn-add-setup:hover {
+            background: #5568d3;
+        }
+
+        .setups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .setup-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .setup-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.2);
+        }
+
+        .setup-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .setup-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .setup-ticker {
+            background: #667eea;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .setup-info {
+            font-size: 14px;
+            color: #666;
+            margin: 8px 0;
+        }
+
+        .setup-info strong {
+            color: #333;
+        }
+
+        .charts-container {
+            margin: 15px 0;
+        }
+
+        .chart-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .chart-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .chart-image:hover {
+            border-color: #667eea;
+        }
+
+        .setup-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn-edit {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+
+        .chart-upload {
+            border: 2px dashed #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .chart-upload:hover {
+            border-color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .chart-preview {
+            margin-top: 15px;
+        }
+
+        .chart-preview img {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+        }
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .image-modal.active {
+            display: flex;
+        }
+
+        .image-modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-modal img {
+            max-width: 100%;
+            max-height: 90vh;
+            border-radius: 8px;
+        }
+
+        .image-nav-btn {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            transition: all 0.3s;
+            z-index: 2001;
+        }
+
+        .image-nav-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .image-nav-btn.prev {
+            left: 20px;
+        }
+
+        .image-nav-btn.next {
+            right: 20px;
+        }
+
+        .image-counter {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .image-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .image-close-btn:hover {
+            background: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="playbook.html">Playbook</a>
+        <a href="rulebook.html">Rulebook</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="calendar.html">Calendar</a>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">📚 Trading Playbook</h1>
+            <p class="page-subtitle">Master setups and document your winning plays</p>
+        </div>
+
+        <!-- Qullamaggie's Playbook -->
+        <div class="section">
+            <h2 class="section-title">🎯 Qullamaggie's Playbook</h2>
+            
+            <div class="setup-reference">
+                <h3>1. Episodic Pivots (EP)</h3>
+                <p><strong>Definition:</strong> Gap up of 10%+ with massive volume, typically triggered by earnings or unexpected news.</p>
+                
+                <p><em>"Learn this setup, it takes 4-8 earnings seasons (1-2 years) to get good at this setup and understand it. Once you learn it, you need to do very little work to find these. You literally let them come to you."</em></p>
+                
+                <h4>The 4 Steps to Identify an EP:</h4>
+                <ul>
+                    <li><strong>1. Gap up 10%+</strong></li>
+                    <li><strong>2. Big volume</strong> - If the volume is not there in premarket, it needs to come in at the open. Many times the best ones have traded their average daily volume in the first 15-30 minutes after the open.</li>
+                    <li><strong>3. Big growth numbers</strong> - If an earnings or earnings guidance related EP, there has to be big growth numbers, preferably mid/high or even triple digit EPS and revenue growth and a significant beat to analyst expectations. Many times the smaller stocks don't have analyst coverage, you just have to trust the numbers and volume.</li>
+                    <li><strong>4. Fresh move</strong> - It's best if the stock has not rallied over the past 3-6 months. If the stock has already made a big, multi-month move into the gap-up, is it really a surprise to the market? It's your job to figure it out!</li>
+                </ul>
+
+                <h4>How to Trade This Setup:</h4>
+                <ul>
+                    <li><strong>Step 1: Identify the setup</strong> - This can usually be done in after-hours or pre-market as we are looking for stocks gapping up on news/earnings.</li>
+                    <li><strong>Step 2: Enter opening range highs (ORH)</strong> - ORH can be the highs of the first 1-, 5-, or 60-minute candle. The stop is at the lows of the day.</li>
+                    <li><strong>Step 3: Trail your stop</strong> - Trail your stop with the 10- or 20-day moving average once they surpass your initial stop.</li>
+                </ul>
+
+                <h4>Exit Strategy:</h4>
+                <ul>
+                    <li>Create your own sell rules</li>
+                    <li>You can trail these with the 20- or 50-day moving average, or whatever you find to work the best</li>
+                    <li>Potential for 10-20x+ risk/reward in bullish markets</li>
+                </ul>
+
+                <h4>Chart Examples:</h4>
+                <div class="example-charts">
+                    <div class="example-chart" onclick="openImageModal('../pictures/TSLA1.png')">
+                        <img src="../pictures/TSLA1.png" alt="TSLA EP Before">
+                        <div class="chart-caption">TSLA - Before EP</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/TSLA2.png')">
+                        <img src="../pictures/TSLA2.png" alt="TSLA EP After">
+                        <div class="chart-caption">TSLA - After EP</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/MNKD1.png')">
+                        <img src="../pictures/MNKD1.png" alt="MNKD EP Before">
+                        <div class="chart-caption">MNKD - Before EP</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/MNKD2.png')">
+                        <img src="../pictures/MNKD2.png" alt="MNKD EP After">
+                        <div class="chart-caption">MNKD - After EP</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/AAXN1.png')">
+                        <img src="../pictures/AAXN1.png" alt="AAXN EP Before">
+                        <div class="chart-caption">AAXN - Before EP</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/AAXN2.png')">
+                        <img src="../pictures/AAXN2.png" alt="AAXN EP After">
+                        <div class="chart-caption">AAXN - After EP</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setup-reference">
+                <h3>2. Breakouts (Stair-Step Pattern)</h3>
+                <p><strong>Definition:</strong> If you study thousands of the biggest winning stocks over the past 100 years they tend to move in stair steps. They make a 20-50%+ move, pull back and go sideways for a while, then make another move. This is how most leading stocks act.</p>
+                
+                <h4>How to Find These Setups:</h4>
+                <ul>
+                    <li>Scan for the 1-2% of stocks that are up the most over these timeframes:</li>
+                    <li style="list-style: none; padding-left: 20px;">→ 1-month performance</li>
+                    <li style="list-style: none; padding-left: 20px;">→ 3-month performance</li>
+                    <li style="list-style: none; padding-left: 20px;">→ 6-month performance</li>
+                    <li>This is how you find the stocks that are leading right now</li>
+                </ul>
+
+                <h4>The 3 Steps to This Setup:</h4>
+                <ul>
+                    <li><strong>Step 1: Big Move Higher</strong> - A 30-100%+ move sometime in the past 1-3 months, usually lasting a few days to a few weeks</li>
+                    <li><strong>Step 2: Orderly Pullback & Consolidation</strong> - Higher lows and tightening range in the consolidation phase. Stock "surfs" the rising 10- and 20-day MA (sometimes 50-day). Consolidation phase is usually 2 weeks to 2 months</li>
+                    <li><strong>Step 3: Range Expansion (Breakout)</strong> - Breakout out of that consolidation</li>
+                </ul>
+
+                <h4>How to Trade This Setup:</h4>
+                <ul>
+                    <li><strong>1. Identify the setups</strong> - Have a watchlist ready before market open. Set alerts and know how many shares you want to buy</li>
+                    <li><strong>2. Enter on opening range highs</strong> - ORH can be the highs of the first 1-min, 5-min, or 60-min candle. You can also just look at the daily chart and enter when the stock is breaking out. Anticipating the breakout requires more skill</li>
+                    <li><strong>3. Stop at lows of the day</strong> - Stop should NOT be wider than the ATR or ADR of the stock. If ADR is 5%, stop shouldn't be wider than 5%. If ATR is 50¢, stop shouldn't be wider than 50¢</li>
+                    <li><strong>4. Exit strategy</strong> - Sell 1/3 to 1/2 of position after 3-5 days, then move stop to break even. Trail the rest with 10-day or 20-day MA (depends on how fast the stock is). Wait for first CLOSE below the 10-day. If beginner, stick to 10-day MA</li>
+                </ul>
+
+                <h4>Potential Returns:</h4>
+                <ul>
+                    <li>In a bullish market it is very common to get moves that are 10-20x+ your initial risk if you are good at setup selection</li>
+                </ul>
+
+                <h4>Variations:</h4>
+                <ul>
+                    <li>Works on weekly chart and intraday (1-min and 5-min) charts</li>
+                    <li>On intraday timeframe called "Holy Grail" by some</li>
+                    <li>On daily chart called "High Tight Flags" sometimes</li>
+                    <li>Includes flat channels, symmetrical triangles, descending triangles</li>
+                </ul>
+
+                <h4>Chart Examples (Before & After):</h4>
+                <div class="example-charts">
+                    <div class="example-chart" onclick="openImageModal('../pictures/TSLA1.png')">
+                        <img src="../pictures/TSLA1.png" alt="TSLA Before Breakout">
+                        <div class="chart-caption">TSLA - Before Breakout</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/TSLA2.png')">
+                        <img src="../pictures/TSLA2.png" alt="TSLA After Breakout">
+                        <div class="chart-caption">TSLA - After Breakout</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/MNKD1.png')">
+                        <img src="../pictures/MNKD1.png" alt="MNKD Before Breakout">
+                        <div class="chart-caption">MNKD - Before Breakout</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/MNKD2.png')">
+                        <img src="../pictures/MNKD2.png" alt="MNKD After Breakout">
+                        <div class="chart-caption">MNKD - After Breakout</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/AAXN1.png')">
+                        <img src="../pictures/AAXN1.png" alt="AAXN Before Breakout">
+                        <div class="chart-caption">AAXN - Before Breakout</div>
+                    </div>
+                    <div class="example-chart" onclick="openImageModal('../pictures/AAXN2.png')">
+                        <img src="../pictures/AAXN2.png" alt="AAXN After Breakout">
+                        <div class="chart-caption">AAXN - After Breakout</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setup-reference">
+                <h3>3. Parabolic Shorts (or Longs)</h3>
+                <p><strong>Definition:</strong> Think of stocks as rubber bands, if they get really stretched short term, they can have powerful snapbacks. This is by far the riskiest setup if done wrong or if you have issues with not obeying your stops. Most of these are short setups, but sometimes there are also good long setups but they don't occur as often.</p>
+                
+                <h4>The Steps for This Setup:</h4>
+                <ul>
+                    <li><strong>Step 1: Extreme Move</strong> - A stock up 50-100%+ in a few days or weeks (if larger cap) OR 300-1000%+ (if smaller cap)</li>
+                    <li><strong>Step 2: Extended Trend</strong> - The stock should be up 3-5+ days in a row. Many times stocks trend higher for weeks or months and then start speeding up, some just explode from nowhere</li>
+                </ul>
+
+                <h4>How to Trade This Setup:</h4>
+                <ul>
+                    <li><strong>1. Entry Methods:</strong>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Short on the opening range lows (1-minute or 5-minute candles)</li>
+                            <li>Wait for the first red 5-minute candle in case the stock goes straight up from the open</li>
+                            <li>Wait for the first crack, bounce back into VWAP (the only intraday indicator I really use), and if it fails at VWAP you can enter (or add)</li>
+                            <li>The fail could be the first red 1- or 5-minute candle into the VWAP</li>
+                        </ul>
+                    </li>
+                    <li><strong>2. Stop Placement:</strong> Highs of the day OR if VWAP fail, a reclaim of the VWAP. The key is to get relatively tight and defined stops</li>
+                    <li><strong>3. Target Area:</strong> The 10- and 20-day moving averages - that's where these stocks usually bounce</li>
+                    <li><strong>4. Don't be too early</strong> - WAIT for the right setup. Let the amateur shorts get run over, that's where your edge comes in</li>
+                </ul>
+
+                <h4>Risk/Reward:</h4>
+                <ul>
+                    <li>This setup is not like the Breakout or the EP where you can sometimes get a 30-50x+ risk reward</li>
+                    <li>This setup is more like 5-10x risk reward</li>
+                    <li>If you wait for the perfect setups your win rate is probably going to be higher</li>
+                </ul>
+
+                <h4>Chart Examples (Daily Before / 5-Min Entry / Daily After):</h4>
+                
+                <div style="margin-bottom: 30px;">
+                    <div style="color: #667eea; font-weight: 700; margin-bottom: 10px; font-size: 16px;">LAZR Example</div>
+                    <div class="example-charts">
+                        <div class="example-chart" onclick="openImageModal('../pictures/LAZR1.png')">
+                            <img src="../pictures/LAZR1.png" alt="LAZR Daily Before">
+                            <div class="chart-caption">LAZR - Daily Before</div>
+                        </div>
+                        <div class="example-chart" onclick="openImageModal('../pictures/LAZR2.png')">
+                            <img src="../pictures/LAZR2.png" alt="LAZR 5-Minute Entry">
+                            <div class="chart-caption">LAZR - 5-Min Entry</div>
+                        </div>
+                        <div class="example-chart" onclick="openImageModal('../pictures/LAZR3.png')">
+                            <img src="../pictures/LAZR3.png" alt="LAZR Daily After">
+                            <div class="chart-caption">LAZR - Daily After</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <div style="color: #667eea; font-weight: 700; margin-bottom: 10px; font-size: 16px;">AIG Example</div>
+                    <div class="example-charts">
+                        <div class="example-chart" onclick="openImageModal('../pictures/AIG1.png')">
+                            <img src="../pictures/AIG1.png" alt="AIG Daily Before">
+                            <div class="chart-caption">AIG - Daily Before</div>
+                        </div>
+                        <div class="example-chart" onclick="openImageModal('../pictures/AIG2.png')">
+                            <img src="../pictures/AIG2.png" alt="AIG 5-Minute Entry">
+                            <div class="chart-caption">AIG - 5-Min Entry</div>
+                        </div>
+                        <div class="example-chart" onclick="openImageModal('../pictures/AIG3.png')">
+                            <img src="../pictures/AIG3.png" alt="AIG Daily After">
+                            <div class="chart-caption">AIG - Daily After</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <div style="color: #667eea; font-weight: 700; margin-bottom: 10px; font-size: 16px;">AMTD Example</div>
+                    <div class="example-charts">
+                        <div class="example-chart" onclick="openImageModal('../pictures/AMTD1.png')">
+                            <img src="../pictures/AMTD1.png" alt="AMTD Daily">
+                            <div class="chart-caption">AMTD - Daily</div>
+                        </div>
+                        <div class="example-chart" onclick="openImageModal('../pictures/AMTD2.png')">
+                            <img src="../pictures/AMTD2.png" alt="AMTD 5-Minute Entry">
+                            <div class="chart-caption">AMTD - 5-Min Entry</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 30px;">
+                    <div style="color: #667eea; font-weight: 700; margin-bottom: 10px; font-size: 16px;">GBTC Example</div>
+                    <div class="example-charts">
+                        <div class="example-chart" onclick="openImageModal('../pictures/GBTC1.png')">
+                            <img src="../pictures/GBTC1.png" alt="GBTC Daily Before">
+                            <div class="chart-caption">GBTC - Daily Before</div>
+                        </div>
+                        <div class="example-chart" onclick="openImageModal('../pictures/GBTC2.png')">
+                            <img src="../pictures/GBTC2.png" alt="GBTC 5-Minute Entry">
+                            <div class="chart-caption">GBTC - 5-Min Entry</div>
+                        </div>
+                        <div class="example-chart" onclick="openImageModal('../pictures/GBTC3.png')">
+                            <img src="../pictures/GBTC3.png" alt="GBTC Daily After">
+                            <div class="chart-caption">GBTC - Daily After</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- My Playbook -->
+        <div class="section">
+            <h2 class="section-title">💼 My Playbook</h2>
+            <button class="btn-add-setup" onclick="openSetupModal()">
+                <span style="font-size: 20px;">+</span>
+                Add New Setup
+            </button>
+            <div class="setups-grid" id="setupsGrid"></div>
+        </div>
+    </div>
+
+    <!-- Add Setup Modal -->
+    <div class="modal" id="setupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add New Setup</h3>
+                <button class="close-btn" onclick="closeSetupModal()">&times;</button>
+            </div>
+            
+            <form id="setupForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Setup Name *</label>
+                        <input type="text" id="setupName" placeholder="e.g., EP, Breakout, Red to Green" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Ticker *</label>
+                        <input type="text" id="ticker" placeholder="e.g., AAOI" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Catalyst</label>
+                    <input type="text" id="catalyst" placeholder="e.g., Earnings beat, FDA approval">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Entry Price *</label>
+                        <input type="number" id="entry" step="0.01" placeholder="e.g., 75.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Exit Price</label>
+                        <input type="number" id="exit" step="0.01" placeholder="e.g., 211.00">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Daily Chart *</label>
+                    <div class="chart-upload" onclick="document.getElementById('dailyChart').click()">
+                        📊 Click to upload daily chart
+                    </div>
+                    <input type="file" id="dailyChart" accept="image/*" style="display: none;" onchange="previewDailyChart()">
+                    <div class="chart-preview" id="dailyChartPreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Intraday Chart *</label>
+                    <div class="chart-upload" onclick="document.getElementById('intradayChart').click()">
+                        ⏱️ Click to upload intraday chart
+                    </div>
+                    <input type="file" id="intradayChart" accept="image/*" style="display: none;" onchange="previewIntradayChart()">
+                    <div class="chart-preview" id="intradayChartPreview"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Notes / Key Observations</label>
+                    <textarea id="notes" placeholder="What made this setup work? Key nuances to remember..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary">Save Setup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Fullscreen Modal -->
+    <div class="image-modal" id="imageModal">
+        <div class="image-modal-content">
+            <div class="image-counter" id="imageCounter">1 / 1</div>
+            <button class="image-close-btn" onclick="closeImageModal()">×</button>
+            <button class="image-nav-btn prev" onclick="navigateImage(-1)">‹</button>
+            <img id="fullscreenImage" src="">
+            <button class="image-nav-btn next" onclick="navigateImage(1)">›</button>
+        </div>
+    </div>
+
+    <script>
+        let setups = JSON.parse(localStorage.getItem('playbook-setups')) || [];
+        let currentSetupId = null;
+        let dailyChartFile = null;
+        let intradayChartFile = null;
+        let currentImageIndex = 0;
+        let imageGallery = [];
+
+        // Collect all images on page load
+        function collectAllImages() {
+            imageGallery = [];
+            document.querySelectorAll('.example-chart img').forEach(img => {
+                imageGallery.push({
+                    src: img.src,
+                    relativeSrc: img.getAttribute('src')
+                });
+            });
+        }
+
+        function openImageModal(src) {
+            collectAllImages();
+            
+            // Try to find by relative path first, then by full src
+            currentImageIndex = imageGallery.findIndex(img => 
+                img.relativeSrc === src || img.src === src
+            );
+            
+            if (currentImageIndex === -1) currentImageIndex = 0;
+            
+            showImage(currentImageIndex);
+            document.getElementById('imageModal').classList.add('active');
+        }
+
+        function showImage(index) {
+            if (imageGallery.length === 0) return;
+            
+            // Wrap around
+            if (index < 0) index = imageGallery.length - 1;
+            if (index >= imageGallery.length) index = 0;
+            
+            currentImageIndex = index;
+            document.getElementById('fullscreenImage').src = imageGallery[index].src;
+            document.getElementById('imageCounter').textContent = `${index + 1} / ${imageGallery.length}`;
+        }
+
+        function navigateImage(direction) {
+            showImage(currentImageIndex + direction);
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('imageModal').classList.contains('active')) return;
+            
+            if (e.key === 'ArrowLeft') navigateImage(-1);
+            if (e.key === 'ArrowRight') navigateImage(1);
+            if (e.key === 'Escape') closeImageModal();
+        });
+
+        // Click outside to close
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) closeImageModal();
+        });
+
+        function renderSetups() {
+            const grid = document.getElementById('setupsGrid');
+            grid.innerHTML = '';
+
+            if (setups.length === 0) {
+                grid.innerHTML = '<p style="color: #666; grid-column: 1/-1; text-align: center; padding: 40px;">No setups yet. Click "Add New Setup" to document your first winning play!</p>';
+                return;
+            }
+
+            setups.forEach(setup => {
+                const card = document.createElement('div');
+                card.className = 'setup-card';
+                card.innerHTML = `
+                    <div class="setup-header">
+                        <div class="setup-name">${setup.name}</div>
+                        <div class="setup-ticker">${setup.ticker}</div>
+                    </div>
+                    ${setup.catalyst ? `<div class="setup-info"><strong>Catalyst:</strong> ${setup.catalyst}</div>` : ''}
+                    <div class="setup-info"><strong>Entry:</strong> $${parseFloat(setup.entry).toFixed(2)}</div>
+                    ${setup.exit ? `<div class="setup-info"><strong>Exit:</strong> $${parseFloat(setup.exit).toFixed(2)}</div>` : ''}
+                    <div class="charts-container">
+                        ${setup.dailyChart ? `
+                            <div class="chart-label">Daily Chart</div>
+                            <img src="${setup.dailyChart}" class="chart-image" onclick="openImageModal('${setup.dailyChart}')" alt="Daily Chart">
+                        ` : ''}
+                        ${setup.intradayChart ? `
+                            <div class="chart-label">Intraday Chart</div>
+                            <img src="${setup.intradayChart}" class="chart-image" onclick="openImageModal('${setup.intradayChart}')" alt="Intraday Chart">
+                        ` : ''}
+                    </div>
+                    ${setup.notes ? `<div class="setup-info" style="margin-top: 10px; font-style: italic;">"${setup.notes}"</div>` : ''}
+                    <div class="setup-actions">
+                        <button class="btn-small btn-edit" onclick="editSetup('${setup.id}')">Edit</button>
+                        <button class="btn-small btn-delete" onclick="deleteSetup('${setup.id}')">Delete</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openSetupModal() {
+            currentSetupId = null;
+            document.getElementById('modalTitle').textContent = 'Add New Setup';
+            document.getElementById('setupForm').reset();
+            document.getElementById('dailyChartPreview').innerHTML = '';
+            document.getElementById('intradayChartPreview').innerHTML = '';
+            dailyChartFile = null;
+            intradayChartFile = null;
+            document.getElementById('setupModal').classList.add('active');
+        }
+
+        function closeSetupModal() {
+            document.getElementById('setupModal').classList.remove('active');
+        }
+
+        function previewDailyChart() {
+            const file = document.getElementById('dailyChart').files[0];
+            const preview = document.getElementById('dailyChartPreview');
+            preview.innerHTML = '';
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    dailyChartFile = e.target.result;
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function previewIntradayChart() {
+            const file = document.getElementById('intradayChart').files[0];
+            const preview = document.getElementById('intradayChartPreview');
+            preview.innerHTML = '';
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    intradayChartFile = e.target.result;
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        document.getElementById('setupForm').onsubmit = (e) => {
+            e.preventDefault();
+
+            const setup = {
+                id: currentSetupId || Date.now().toString(),
+                name: document.getElementById('setupName').value,
+                ticker: document.getElementById('ticker').value,
+                catalyst: document.getElementById('catalyst').value,
+                entry: document.getElementById('entry').value,
+                exit: document.getElementById('exit').value,
+                notes: document.getElementById('notes').value,
+                dailyChart: dailyChartFile || (currentSetupId ? setups.find(s => s.id === currentSetupId)?.dailyChart : null),
+                intradayChart: intradayChartFile || (currentSetupId ? setups.find(s => s.id === currentSetupId)?.intradayChart : null)
+            };
+
+            if (currentSetupId) {
+                const index = setups.findIndex(s => s.id === currentSetupId);
+                setups[index] = setup;
+            } else {
+                setups.push(setup);
+            }
+
+            localStorage.setItem('playbook-setups', JSON.stringify(setups));
+            closeSetupModal();
+            renderSetups();
+        };
+
+        function editSetup(id) {
+            currentSetupId = id;
+            const setup = setups.find(s => s.id === id);
+            
+            document.getElementById('modalTitle').textContent = 'Edit Setup';
+            document.getElementById('setupName').value = setup.name || '';
+            document.getElementById('ticker').value = setup.ticker || '';
+            document.getElementById('catalyst').value = setup.catalyst || '';
+            document.getElementById('entry').value = setup.entry || '';
+            document.getElementById('exit').value = setup.exit || '';
+            document.getElementById('notes').value = setup.notes || '';
+
+            const dailyPreview = document.getElementById('dailyChartPreview');
+            dailyPreview.innerHTML = '';
+            if (setup.dailyChart) {
+                dailyChartFile = setup.dailyChart;
+                const img = document.createElement('img');
+                img.src = setup.dailyChart;
+                dailyPreview.appendChild(img);
+            }
+
+            const intradayPreview = document.getElementById('intradayChartPreview');
+            intradayPreview.innerHTML = '';
+            if (setup.intradayChart) {
+                intradayChartFile = setup.intradayChart;
+                const img = document.createElement('img');
+                img.src = setup.intradayChart;
+                intradayPreview.appendChild(img);
+            }
+
+            document.getElementById('setupModal').classList.add('active');
+        }
+
+        function deleteSetup(id) {
+            if (confirm('Are you sure you want to delete this setup?')) {
+                setups = setups.filter(s => s.id !== id);
+                localStorage.setItem('playbook-setups', JSON.stringify(setups));
+                renderSetups();
+            }
+        }
+
+        document.getElementById('setupModal').onclick = (e) => {
+            if (e.target.id === 'setupModal') closeSetupModal();
+        };
+
+        // Initialize
+        renderSetups();
+        collectAllImages();
+    </script>
+</body>
+</html>

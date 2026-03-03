@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Position Calculator</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .calculator {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            margin: 20px auto;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .calculator-toggle {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            background: #f8f9fa;
+            color: #666;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .toggle-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .toggle-btn:hover {
+            border-color: #667eea;
+        }
+
+        .calculator-view {
+            display: none;
+        }
+
+        .calculator-view.active {
+            display: block;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .results {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .result-value {
+            color: #333;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .result-value.positive {
+            color: #10b981;
+        }
+
+        .result-value.negative {
+            color: #ef4444;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .highlight .result-label {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .highlight .result-value {
+            color: white;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .input-row .input-group {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="../index.html">Home</a>
+        <a href="playbook.html">Playbook</a>
+        <a href="rulebook.html">Rulebook</a>
+        <a href="calculator.html">Calculator</a>
+        <a href="calendar.html">Calendar</a>
+    </nav>
+
+    <div class="container">
+        <div class="calculator">
+            <h1>📊 Position Calculator</h1>
+
+            <div class="calculator-toggle">
+                <button class="toggle-btn active" onclick="switchCalculator(1)">Equity-Based Position Sizing</button>
+                <button class="toggle-btn" onclick="switchCalculator(2)">Risk Per Share Method</button>
+            </div>
+
+            <!-- CALCULATOR #1 (Equity-Based Position Sizing) -->
+            <div class="calculator-view active" id="calc1">
+                <div class="input-group">
+                    <label for="accountEquity">Account Equity ($)</label>
+                    <input type="text" id="accountEquity" placeholder="Enter your account equity">
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="riskPercent">Risk Percent (%)</label>
+                        <input type="number" id="riskPercent" placeholder="e.g., 10" step="0.1" min="0" max="100" value="10">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="stopLossPercent">Stop Loss Percent (%)</label>
+                        <input type="number" id="stopLossPercent" placeholder="e.g., 2" step="0.1" min="0" max="100" value="2">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="entryPrice">Entry Price ($)</label>
+                    <input type="number" id="entryPrice" placeholder="Enter entry price" step="0.01" min="0">
+                </div>
+
+                <div class="results" id="results1" style="display: none;">
+                    <div class="highlight">
+                        <div class="result-item">
+                            <span class="result-label">Risk Amount (<span id="riskPercentResult">10</span>% of Equity)</span>
+                            <span class="result-value" id="riskAmount">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Position Sizing</div>
+
+                    <div class="result-item">
+                        <span class="result-label">Shares to Buy (Based on % of Equity)</span>
+                        <span class="result-value positive" id="sharesToBuy">0</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Position Value</span>
+                        <span class="result-value" id="positionValue">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Max Loss (<span id="stopPercentDisplay">2</span>% of Risk Amount)</span>
+                        <span class="result-value negative" id="maxLoss">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Stop Loss Per Share</span>
+                        <span class="result-value" id="stopLossPerShare">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Actual Risk % of Account</span>
+                        <span class="result-value" id="actualRiskPercent1">0%</span>
+                    </div>
+
+                    <div class="section-title">Stop Loss Levels</div>
+
+                    <div class="result-item">
+                        <span class="result-label">Long Stop Loss (Below Entry)</span>
+                        <span class="result-value negative" id="stopLossLong">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Short Stop Loss (Above Entry)</span>
+                        <span class="result-value negative" id="stopLossShort">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALCULATOR #2 (Risk Per Share Method) -->
+            <div class="calculator-view" id="calc2">
+                <div class="input-group">
+                    <label for="accountEquity2">Account Equity ($)</label>
+                    <input type="text" id="accountEquity2" placeholder="Enter your account equity">
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="riskPercent2">Risk Percent (%)</label>
+                        <input type="number" id="riskPercent2" placeholder="e.g., 10" step="0.1" min="0" max="100" value="10">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="stopLossPercent2">Stop Loss Percent (% of Risk)</label>
+                        <input type="number" id="stopLossPercent2" placeholder="e.g., 3" step="0.1" min="0" max="100" value="3">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="entryPrice2">Entry Price ($)</label>
+                        <input type="number" id="entryPrice2" placeholder="Entry price" step="0.01" min="0">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="stopPrice2">Stop Loss Price ($)</label>
+                        <input type="number" id="stopPrice2" placeholder="Stop price" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="results" id="results2" style="display: none;">
+                    <div class="highlight">
+                        <div class="result-item">
+                            <span class="result-label">Risk Amount (<span id="riskPercentResult2">10</span>% of Equity)</span>
+                            <span class="result-value" id="riskAmount2">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="section-title">Position Sizing</div>
+
+                    <div class="result-item">
+                        <span class="result-label">Max Loss (<span id="stopPercentDisplay2">3</span>% of Risk)</span>
+                        <span class="result-value negative" id="maxLoss2">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Risk Per Share (Entry - Stop)</span>
+                        <span class="result-value" id="riskPerShare2">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Shares to Buy</span>
+                        <span class="result-value positive" id="sharesToBuy2">0</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Position Value</span>
+                        <span class="result-value" id="positionValue2">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Position % of Account</span>
+                        <span class="result-value" id="positionPercent2">0%</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Total Risk (If Stop Hit)</span>
+                        <span class="result-value negative" id="totalRisk2">$0.00</span>
+                    </div>
+
+                    <div class="result-item">
+                        <span class="result-label">Actual Risk % of Account</span>
+                        <span class="result-value" id="actualRiskPercent2">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // CALCULATOR #1 (Original)
+        const accountEquityInput = document.getElementById('accountEquity');
+        const riskPercentInput = document.getElementById('riskPercent');
+        const stopLossPercentInput = document.getElementById('stopLossPercent');
+        const entryPriceInput = document.getElementById('entryPrice');
+        const resultsDiv1 = document.getElementById('results1');
+        
+        const riskAmountEl = document.getElementById('riskAmount');
+        const riskPercentResultEl = document.getElementById('riskPercentResult');
+        const sharesToBuyEl = document.getElementById('sharesToBuy');
+        const positionValueEl = document.getElementById('positionValue');
+        const maxLossEl = document.getElementById('maxLoss');
+        const stopLossPerShareEl = document.getElementById('stopLossPerShare');
+        const actualRiskPercent1El = document.getElementById('actualRiskPercent1');
+        const stopLossLongEl = document.getElementById('stopLossLong');
+        const stopLossShortEl = document.getElementById('stopLossShort');
+        const stopPercentDisplayEl = document.getElementById('stopPercentDisplay');
+
+        // CALCULATOR #2 (New)
+        const accountEquityInput2 = document.getElementById('accountEquity2');
+        const riskPercentInput2 = document.getElementById('riskPercent2');
+        const stopLossPercentInput2 = document.getElementById('stopLossPercent2');
+        const entryPriceInput2 = document.getElementById('entryPrice2');
+        const stopPriceInput2 = document.getElementById('stopPrice2');
+        const resultsDiv2 = document.getElementById('results2');
+
+        const riskAmountEl2 = document.getElementById('riskAmount2');
+        const riskPercentResultEl2 = document.getElementById('riskPercentResult2');
+        const stopPercentDisplay2El = document.getElementById('stopPercentDisplay2');
+        const maxLossEl2 = document.getElementById('maxLoss2');
+        const riskPerShareEl2 = document.getElementById('riskPerShare2');
+        const sharesToBuyEl2 = document.getElementById('sharesToBuy2');
+        const positionValueEl2 = document.getElementById('positionValue2');
+        const positionPercentEl2 = document.getElementById('positionPercent2');
+        const totalRiskEl2 = document.getElementById('totalRisk2');
+        const actualRiskPercentEl2 = document.getElementById('actualRiskPercent2');
+
+        function formatCurrency(value) {
+            return '$' + value.toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function formatShares(value) {
+            return Math.floor(value).toLocaleString();
+        }
+
+        function parseFormattedNumber(str) {
+            return parseFloat(str.replace(/,/g, ''));
+        }
+
+        function formatInputWithCommas(input) {
+            let value = input.value.replace(/,/g, '');
+            if (value && !isNaN(value)) {
+                let num = parseFloat(value);
+                input.value = num.toLocaleString('en-US');
+            }
+        }
+
+        // Calculator #1 event listeners
+        accountEquityInput.addEventListener('blur', function() {
+            formatInputWithCommas(this);
+        });
+
+        accountEquityInput.addEventListener('focus', function() {
+            this.value = this.value.replace(/,/g, '');
+        });
+
+        // Calculator #2 event listeners
+        accountEquityInput2.addEventListener('blur', function() {
+            formatInputWithCommas(this);
+        });
+
+        accountEquityInput2.addEventListener('focus', function() {
+            this.value = this.value.replace(/,/g, '');
+        });
+
+        function switchCalculator(calcNum) {
+            const calc1 = document.getElementById('calc1');
+            const calc2 = document.getElementById('calc2');
+            const btns = document.querySelectorAll('.toggle-btn');
+
+            if (calcNum === 1) {
+                calc1.classList.add('active');
+                calc2.classList.remove('active');
+                btns[0].classList.add('active');
+                btns[1].classList.remove('active');
+            } else {
+                calc1.classList.remove('active');
+                calc2.classList.add('active');
+                btns[0].classList.remove('active');
+                btns[1].classList.add('active');
+            }
+        }
+
+        // CALCULATOR #1 LOGIC (Original)
+        function calculate1() {
+            const accountEquity = parseFormattedNumber(accountEquityInput.value);
+            const riskPercent = parseFloat(riskPercentInput.value) / 100;
+            const stopLossPercent = parseFloat(stopLossPercentInput.value) / 100;
+            const entryPrice = parseFloat(entryPriceInput.value);
+
+            if (isNaN(accountEquity) || isNaN(riskPercent) || isNaN(stopLossPercent) || 
+                isNaN(entryPrice) || accountEquity <= 0 || entryPrice <= 0 || 
+                riskPercent <= 0 || stopLossPercent <= 0) {
+                resultsDiv1.style.display = 'none';
+                return;
+            }
+
+            const riskAmount = accountEquity * riskPercent;
+            const sharesToBuy = Math.floor(riskAmount / entryPrice);
+            const positionValue = sharesToBuy * entryPrice;
+            const maxLoss = riskAmount * stopLossPercent;
+            const stopLossPerShare = maxLoss / sharesToBuy;
+            const stopLossLong = entryPrice - stopLossPerShare;
+            const stopLossShort = entryPrice + stopLossPerShare;
+            
+            // Calculate actual risk % of account
+            const actualRiskPercent1 = (maxLoss / accountEquity) * 100;
+
+            riskAmountEl.textContent = formatCurrency(riskAmount);
+            riskPercentResultEl.textContent = (riskPercent * 100).toFixed(1);
+            sharesToBuyEl.textContent = formatShares(sharesToBuy);
+            positionValueEl.textContent = formatCurrency(positionValue);
+            maxLossEl.textContent = formatCurrency(maxLoss);
+            stopLossPerShareEl.textContent = formatCurrency(stopLossPerShare);
+            actualRiskPercent1El.textContent = actualRiskPercent1.toFixed(2) + '%';
+            stopLossLongEl.textContent = formatCurrency(stopLossLong);
+            stopLossShortEl.textContent = formatCurrency(stopLossShort);
+            stopPercentDisplayEl.textContent = (stopLossPercent * 100).toFixed(1);
+
+            resultsDiv1.style.display = 'block';
+        }
+
+        // CALCULATOR #2 LOGIC (New)
+        // Formula: Shares = (Risk Amount × Stop Loss %) / Risk Per Share
+        function calculate2() {
+            const accountEquity = parseFormattedNumber(accountEquityInput2.value);
+            const riskPercent = parseFloat(riskPercentInput2.value) / 100;
+            const stopLossPercent = parseFloat(stopLossPercentInput2.value) / 100;
+            const entryPrice = parseFloat(entryPriceInput2.value);
+            const stopPrice = parseFloat(stopPriceInput2.value);
+
+            if (isNaN(accountEquity) || isNaN(riskPercent) || isNaN(stopLossPercent) ||
+                isNaN(entryPrice) || isNaN(stopPrice) ||
+                accountEquity <= 0 || entryPrice <= 0 || 
+                stopPrice <= 0 || riskPercent <= 0 || stopLossPercent <= 0) {
+                resultsDiv2.style.display = 'none';
+                return;
+            }
+
+            // Step 1: Calculate risk amount (% of account)
+            const riskAmount = accountEquity * riskPercent;
+
+            // Step 2: Calculate max loss (% of risk amount)
+            const maxLoss = riskAmount * stopLossPercent;
+
+            // Step 3: Calculate risk per share (entry - stop)
+            const riskPerShare = Math.abs(entryPrice - stopPrice);
+
+            if (riskPerShare === 0) {
+                resultsDiv2.style.display = 'none';
+                return;
+            }
+
+            // Step 4: Calculate shares = Max Loss / Risk Per Share
+            const sharesToBuy = Math.floor(maxLoss / riskPerShare);
+
+            // Step 5: Calculate position value
+            const positionValue = sharesToBuy * entryPrice;
+
+            // Step 6: Calculate position % of account
+            const positionPercent = (positionValue / accountEquity) * 100;
+
+            // Step 7: Calculate total risk if stop is hit
+            const totalRisk = sharesToBuy * riskPerShare;
+
+            // Step 8: Calculate actual risk % of account
+            const actualRiskPercent = (totalRisk / accountEquity) * 100;
+
+            riskAmountEl2.textContent = formatCurrency(riskAmount);
+            riskPercentResultEl2.textContent = (riskPercent * 100).toFixed(1);
+            stopPercentDisplay2El.textContent = (stopLossPercent * 100).toFixed(1);
+            maxLossEl2.textContent = formatCurrency(maxLoss);
+            riskPerShareEl2.textContent = formatCurrency(riskPerShare);
+            sharesToBuyEl2.textContent = formatShares(sharesToBuy);
+            positionValueEl2.textContent = formatCurrency(positionValue);
+            positionPercentEl2.textContent = positionPercent.toFixed(2) + '%';
+            totalRiskEl2.textContent = formatCurrency(totalRisk);
+            actualRiskPercentEl2.textContent = actualRiskPercent.toFixed(2) + '%';
+
+            resultsDiv2.style.display = 'block';
+        }
+
+        // Event listeners for Calculator #1
+        accountEquityInput.addEventListener('input', calculate1);
+        riskPercentInput.addEventListener('input', calculate1);
+        stopLossPercentInput.addEventListener('input', calculate1);
+        entryPriceInput.addEventListener('input', calculate1);
+
+        // Event listeners for Calculator #2
+        accountEquityInput2.addEventListener('input', calculate2);
+        riskPercentInput2.addEventListener('input', calculate2);
+        stopLossPercentInput2.addEventListener('input', calculate2);
+        entryPriceInput2.addEventListener('input', calculate2);
+        stopPriceInput2.addEventListener('input', calculate2);
+    </script>
+</body>
+</html>
